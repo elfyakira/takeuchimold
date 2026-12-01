@@ -79,6 +79,7 @@ const positions: Position[] = [
       "仕出し弁当（3割負担）",
       "役職手当（10,000〜50,000円）",
       "家族手当（配偶者：5,000円、子：2,500円※3人まで）",
+      "賞与年2回",
     ],
     incomeExamples: [
       "350万円 / 入社1年目・26歳",
@@ -122,6 +123,7 @@ const positions: Position[] = [
       "仕出し弁当（3割負担）",
       "役職手当（10,000〜50,000円）",
       "家族手当（配偶者：5,000円、子：2,500円※3人まで）",
+      "賞与年2回",
     ],
     incomeExamples: [
       "350万円 / 入社1年目・26歳",
@@ -165,6 +167,7 @@ const positions: Position[] = [
       "仕出し弁当（3割負担）",
       "役職手当（10,000〜50,000円）",
       "家族手当（配偶者：5,000円、子：2,500円※3人まで）",
+      "賞与年2回",
     ],
     incomeExamples: [
       "350万円 / 入社1年目・26歳",
@@ -240,7 +243,7 @@ const positions: Position[] = [
     salaryRange: "23万〜35万円",
     applyUrl: "/contact#inquiry",
     tags: ["未経験OK", "学歴不問", "急募"],
-    summary: "50年続く安定企業で成長！選べる金型加工・組立の仕事★",
+    summary: "顧客の「つくりたい」をカタチにする技術営業\nあなたの提案が、世の中の製品を生み出す「金型」になる",
     jobDescription: [
       "【金型営業】",
       "プラスチック射出成形金型に関する技術営業を担当します。",
@@ -248,7 +251,6 @@ const positions: Position[] = [
     ],
     requirements: [
       "学歴不問 / 未経験OK",
-      "・高校卒以上",
       "・普通自動車第一種免許",
       "【歓迎スキル】",
       "・法人営業経験者",
@@ -357,7 +359,7 @@ function PositionModal({
           </div>
 
           {/* Summary */}
-          <p className="text-lg font-bold text-gray-800 mb-6">{position.summary}</p>
+          <p className="text-lg font-bold text-gray-800 mb-6 whitespace-pre-line">{position.summary}</p>
 
           {/* Salary */}
           <div className="bg-gray-50 p-4 rounded-lg mb-6">
@@ -671,7 +673,7 @@ export default function RecruitPage() {
                   </p>
 
                   {/* Summary */}
-                  <p className="text-sm text-gray-600 line-clamp-2 mb-4">
+                  <p className="text-sm text-gray-600 line-clamp-2 mb-4 whitespace-pre-line">
                     {position.summary}
                   </p>
 
