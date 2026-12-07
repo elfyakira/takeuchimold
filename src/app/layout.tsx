@@ -144,6 +144,7 @@ export default function RootLayout({
         />
       </head>
       <body
+        suppressHydrationWarning
         className={`${notoSerifJP.variable} ${notoSansJP.variable} ${roboto.variable} font-sans`}
       >
         <Header />

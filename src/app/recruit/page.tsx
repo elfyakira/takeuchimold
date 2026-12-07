@@ -32,6 +32,8 @@ type Position = {
   title: string;
   /** 写真が未提供の場合は省略可（「写真準備中」を表示） */
   image?: string;
+  /** 画像が4:3でない場合に指定。枠内に全体を収め（object-contain）、余白をこの色で埋める */
+  imageBg?: string;
   applyUrl: string;
   employmentType: string;
   salary: string;
@@ -185,6 +187,7 @@ const positions: Position[] = [
     id: "injection",
     title: "射出成形オペレーター",
     image: "/images/recruit-injection.png",
+    imageBg: "#9ba37b",
     employmentType: "中途採用（正社員）/ パート",
     salary: "月給 205,000円〜330,000円（正社員）",
     salaryRange: "月給20.5万〜33万円 / パート時給2,000円〜3,500円",
@@ -324,28 +327,32 @@ function PositionModal({
         </button>
 
         {/* Header Image */}
-        <div className="relative h-[200px] lg:h-[280px]">
+        <div
+          className="relative w-full aspect-[4/3]"
+          style={position.imageBg ? { backgroundColor: position.imageBg } : undefined}
+        >
           {position.image ? (
             <Image
               src={position.image}
               alt={position.title}
               fill
-              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 768px"
+              className={position.imageBg ? "object-contain" : "object-cover"}
             />
           ) : (
             <PhotoPlaceholder />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          <div className="absolute bottom-4 left-6 right-6">
-            <p className="text-white/80 text-sm mb-1">{position.employmentType}</p>
-            <h3 className="text-white text-2xl lg:text-3xl font-bold">
-              {position.title}
-            </h3>
-          </div>
         </div>
 
         {/* Content */}
         <div className="p-6 lg:p-8">
+          {/* Title */}
+          <div className="mb-4">
+            <p className="text-gray-500 text-sm mb-1">{position.employmentType}</p>
+            <h3 className="text-gray-900 text-2xl lg:text-3xl font-bold">
+              {position.title}
+            </h3>
+          </div>
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-4">
             {position.tags.map((tag) => (
@@ -630,13 +637,17 @@ export default function RecruitPage() {
                 className="bg-white text-left group hover:shadow-lg transition-shadow duration-300 flex flex-col justify-start"
               >
                 {/* Card Image */}
-                <div className="relative w-full h-[200px] overflow-hidden">
+                <div
+                  className="relative w-full aspect-[4/3] overflow-hidden"
+                  style={position.imageBg ? { backgroundColor: position.imageBg } : undefined}
+                >
                   {position.image ? (
                     <Image
                       src={position.image}
                       alt={position.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className={`${position.imageBg ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-300`}
                     />
                   ) : (
                     <PhotoPlaceholder />
