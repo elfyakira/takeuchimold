@@ -184,11 +184,12 @@ const positions: Position[] = [
     ],
   },
   {
+    // 写真は受領後に配置し、下の image / imageBg のコメントを外す（imageBg は4:3でない画像の場合のみ）
     id: "injection",
     title: "射出成形オペレーター",
-    image: "/images/recruit-injection.png",
-    imageBg: "#9ba37b",
-    employmentType: "中途採用（正社員）/ パート",
+    // image: "/images/recruit-injection.png",
+    // imageBg: "#9ba37b",
+    employmentType: "パート / 中途採用（正社員）",
     salary: "月給 205,000円〜330,000円（正社員）",
     salaryRange: "月給20.5万〜33万円 / パート時給2,000円〜3,500円",
     applyUrl: "/contact#inquiry",
