@@ -239,7 +239,7 @@ export default function Home() {
           <FadeInUp delay={200}>
             <div className="mt-8 overflow-hidden">
               <Image
-                src="/images/recruit-main.jpg"
+                src="/images/recruit-environment.png"
                 alt="採用イメージ"
                 width={1200}
                 height={500}
