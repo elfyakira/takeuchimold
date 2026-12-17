@@ -45,7 +45,11 @@ type Position = {
   workHours?: string;
   holidays?: string[];
   benefits: string[];
-  extraSections?: { title: string; items: string[] }[];
+  /**
+   * パート募集がある職種のみ指定。詳細モーダルでパート枠を先頭に表示し、
+   * その下に「中途採用（正社員）」として本体の項目（salary〜benefits）を表示する。
+   */
+  partTime?: { items: string[]; jobDescription: string[] };
   incomeExamples?: string[];
   selectionFlow?: string[];
 };
@@ -190,7 +194,7 @@ const positions: Position[] = [
     imageBg: "#9ba37b",
     employmentType: "パート / 中途採用（正社員）",
     salary: "月給 205,000円〜330,000円（正社員）",
-    salaryRange: "月給20.5万〜33万円 / パート時給2,000円〜3,500円",
+    salaryRange: "時給2,000円〜3,500円（パート）",
     applyUrl: "/contact#inquiry",
     tags: ["経験者", "学歴不問", "急募"],
     summary: "「射出成形オペレーター」あなたが培ってきた「プラスチック射出成形」の技術と経験を存分に発揮しませんか",
@@ -199,11 +203,9 @@ const positions: Position[] = [
       "自動車のプラスチック内外装部品、運搬用コンテナー、日用品における射出成形業務全般をお任せします。（量産前の金型確認TRY）",
       "・条件出し調整：樹脂特性や金型構造を理解した上での、最適な成形条件のセットアップ。",
       "・射出成形の金型交換段取り",
+      "・成形業務のない時は、3tトラックでの近場の搬出・搬入や簡易的な金型作製業務全般の補佐をお願いします",
     ],
-    requirements: [
-      "学歴不問 / 射出成形業務経験者",
-      "成形業務のない時は、3tトラックでの近場の搬出・搬入や簡易的な金型作製業務全般の補佐をお願いします",
-    ],
+    requirements: ["学歴不問 / 射出成形業務経験者"],
     workHours: "8:00〜16:45（実働7時間45分、休憩12:00〜13:00）",
     holidays: ["週休2日制（会社カレンダーに準ずる）", "GW休暇", "夏季休暇", "年末年始休暇"],
     benefits: [
@@ -215,20 +217,23 @@ const positions: Position[] = [
       "家族手当（配偶者：5,000円、子：2,500円※3人まで）",
       "賞与年2回",
     ],
-    extraSections: [
-      {
-        title: "パート募集",
-        items: [
-          "時給 2,000円〜3,500円",
-          "仕事内容：社内射出成形機（東芝170t、450t）を使用して、新作金型、修理、設変金型の確認成形",
-          "応募資格：学歴不問 / 射出成形業務経験者",
-          "駐車場あり",
-          "通勤手当：実費支給（上限あり 月額10,000円）",
-          "賃金締切日：固定（月末）",
-          "賃金支払日：固定（翌月20日）",
-        ],
-      },
-    ],
+    partTime: {
+      items: [
+        "時給 2,000円〜3,500円",
+        "仕事内容：社内射出成形機（東芝170t、450t）を使用して、新作金型、修理、設変金型の確認成形",
+        "応募資格：学歴不問 / 射出成形業務経験者",
+        "駐車場あり",
+        "通勤手当：実費支給（上限あり 月額10,000円）",
+        "賃金締切日：固定（月末）",
+        "賃金支払日：固定（翌月20日）",
+      ],
+      jobDescription: [
+        "【射出成形業務】",
+        "自動車のプラスチック内外装部品、運搬用コンテナー、日用品における射出成形業務全般をお任せします。（量産前の金型確認TRY）",
+        "・条件出し調整：樹脂特性や金型構造を理解した上での、最適な成形条件のセットアップ。",
+        "・射出成形の金型交換段取り",
+      ],
+    },
     selectionFlow: [
       "「応募する」ボタンよりご応募",
       "採用担当者より、お電話もしくはメールにてご連絡",
@@ -368,6 +373,39 @@ function PositionModal({
           {/* Summary */}
           <p className="text-lg font-bold text-gray-800 mb-6 whitespace-pre-line">{position.summary}</p>
 
+          {/* Part-time (パート募集がある職種のみ、正社員より先に表示) */}
+          {position.partTime && (
+            <>
+              <div className="mb-6">
+                <h4 className="text-xl font-bold text-[#004888] mb-3 pb-2 border-b-2 border-[#004888]">
+                  パート募集
+                </h4>
+                <ul className="space-y-2">
+                  {position.partTime.items.map((item, i) => (
+                    <li key={i} className="text-gray-700">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mb-10">
+                <h4 className="text-lg font-bold text-gray-800 mb-3 pb-2 border-b border-gray-200">
+                  仕事内容
+                </h4>
+                <div className="space-y-3">
+                  {position.partTime.jobDescription.map((desc, i) => (
+                    <p key={i} className={`text-gray-700 ${desc.startsWith("【") ? "font-bold mt-4" : ""}`}>
+                      {desc}
+                    </p>
+                  ))}
+                </div>
+              </div>
+              <h4 className="text-xl font-bold text-[#004888] mb-4 pb-2 border-b-2 border-[#004888]">
+                中途採用（正社員）
+              </h4>
+            </>
+          )}
+
           {/* Salary */}
           <div className="bg-gray-50 p-4 rounded-lg mb-6">
             <p className="text-sm text-gray-600 mb-1">給与</p>
@@ -444,22 +482,6 @@ function PositionModal({
               ))}
             </ul>
           </div>
-
-          {/* Extra Sections */}
-          {position.extraSections?.map((section) => (
-            <div key={section.title} className="mb-6">
-              <h4 className="text-lg font-bold text-gray-800 mb-3 pb-2 border-b border-gray-200">
-                {section.title}
-              </h4>
-              <ul className="space-y-2">
-                {section.items.map((item, i) => (
-                  <li key={i} className="text-gray-700">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
 
           {/* Income Examples */}
           {position.incomeExamples && (
@@ -658,7 +680,7 @@ export default function RecruitPage() {
                 <div className="p-6">
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-3">
-                    {position.tags.slice(0, 2).map((tag) => (
+                    {position.tags.map((tag) => (
                       <span
                         key={tag}
                         className="px-2 py-0.5 bg-[#004888]/10 text-[#004888] text-xs font-medium rounded"
